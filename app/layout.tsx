@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -11,7 +12,8 @@ import CookieBanner from "@/components/CookieBanner";
 export const metadata: Metadata = {
   metadataBase: new URL("https://bhaviksecurityservice.com"),
 
-  title: "Bhavik Security Services | सुरक्षेचा शब्द.. विश्वासाचं बंधन.!",
+  title:
+    "Bhavik Security Services | सुरक्षा सेवेचा शब्द.. विश्वासाचं बंधन.!",
 
   description:
     "Bhavik Security Services provides top-tier Industrial Security, Security Guards, Gunman, Bouncers, and Event Security Services across Maharashtra.",
@@ -39,17 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <Script
-          id="google-adsense"
-          async
-          strategy="beforeInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3307956324818600"
-          crossOrigin="anonymous"
-        />
-      </head>
-
-      <body suppressHydrationWarning>
+      <body>
         <GoogleAnalytics GA_MEASUREMENT_ID="G-XXXXXXXXXX" />
 
         <SmoothScroll>
@@ -59,6 +51,14 @@ export default function RootLayout({
 
         <ChatWidget />
         <CookieBanner />
+
+        <Script
+          id="google-adsense"
+          async
+          strategy="afterInteractive"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3307956324818600"
+          crossOrigin="anonymous"
+        />
       </body>
     </html>
   );

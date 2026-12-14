@@ -144,3 +144,35 @@
   .section-header h2 { font-size: 1.8rem; }
   .nav-btn { width: 45px; height: 45px; }
 }
+
+
+
+
+
+/* Gallery Video */
+.gallery-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+
+/* Play / Pause Button */
+.gallery-play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #111;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.gallery-play-btn:hover {
+  background: #444;
+}
