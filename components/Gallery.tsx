@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './Gallery.css';
 
 const GALLERY_ITEMS = [
@@ -46,7 +46,6 @@ const GALLERY_ITEMS = [
 
 export default function Gallery() {
   const [current, setCurrent] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
 
   const items = GALLERY_ITEMS;
 
@@ -59,14 +58,14 @@ export default function Gallery() {
   };
 
   useEffect(() => {
-    if (!isPlaying || items[current].type === 'video') return;
+    if (items[current].type === 'video') return;
 
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % items.length);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [current, isPlaying, items.length]);
+  }, [current, items.length]);
 
   return (
     <section id="gallery" className="gallery-section">
@@ -131,19 +130,9 @@ export default function Gallery() {
           </div>
 
           <div className="slide-footer">
-
             <span className="counter">
               {current + 1} / {items.length}
             </span>
-
-            <button
-              className="gallery-play-btn"
-              onClick={() => setIsPlaying((prev) => !prev)}
-              aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
-            >
-              {isPlaying ? <Pause size={18} /> : <Play size={18} />}
-            </button>
-
           </div>
 
         </div>
