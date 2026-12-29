@@ -140,15 +140,6 @@
   letter-spacing: 2px;
 }
 
-/* Gallery Video */
-.gallery-video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  background: #000;
-}
-
 /* Tablet */
 @media (max-width: 1200px) {
   .nav-btn.left {

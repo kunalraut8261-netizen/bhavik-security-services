@@ -19,12 +19,6 @@ const GALLERY_ITEMS = [
     alt: 'Professional Bouncer',
   },
   {
-    id: 'g3',
-    type: 'video',
-    src: '/images/gallery/bouncers.mp4',
-    alt: 'Bhavik Security Bouncers Video',
-  },
-  {
     id: 'g4',
     type: 'image',
     src: '/images/gallery/shiv%20mahapuran.jpeg',
@@ -58,8 +52,6 @@ export default function Gallery() {
   };
 
   useEffect(() => {
-    if (items[current].type === 'video') return;
-
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % items.length);
     }, 5000);
@@ -90,24 +82,11 @@ export default function Gallery() {
                 key={item.id}
                 className={`slide ${index === current ? 'active' : ''}`}
               >
-                {item.type === 'video' ? (
-                  <video
-                    src={item.src}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="gallery-video"
-                    onEnded={nextSlide}
-                  >
-                    Your browser does not support video playback.
-                  </video>
-                ) : (
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                  />
-                )}
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                />
               </div>
             ))}
 
