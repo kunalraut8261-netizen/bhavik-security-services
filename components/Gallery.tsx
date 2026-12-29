@@ -25,12 +25,6 @@ const GALLERY_ITEMS = [
     alt: 'Shiv Mahapuran Event Security',
   },
   {
-    id: 'g5',
-    type: 'image',
-    src: '/images/gallery/team_temple_banner.jpg',
-    alt: 'Security Team at Temple Event',
-  },
-  {
     id: 'g6',
     type: 'image',
     src: '/images/gallery/team_temple_clean.jpg',
